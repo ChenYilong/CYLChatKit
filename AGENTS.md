@@ -67,6 +67,13 @@ Every rule has a tag. Each tag has a visible heading with its summary; the full 
 - Use the Commitizen format and types; the `commit-msg` hook removes `Co-Authored-By:` lines.
 - Full rule: at reference of this tag (not required; do not read by default).
 
+## Finding the document a prompt refers to (tag: `docs-lookup`)
+
+- When a prompt mentions a related document without naming it, find it in memory and the conversation context first: prefer the file mentioned most often and most recently.
+- If it is still unclear which document is meant, create a new document instead of searching for one.
+- Never scan the contents of every file under `docs/`, and never read a document under `docs/` in full unless the owner explicitly names that document and asks for a full read, or authorizes it.
+- Full rule: at reference of this tag (not required; do not read by default).
+
 ## Tag reference
 
 | Tag | Heading | Reference (not required; do not read by default) |
@@ -81,3 +88,4 @@ Every rule has a tag. Each tag has a visible heading with its summary; the full 
 | `ci-cd` | CI/CD and test environments | [reference](docs/instructions/ci-cd.md) (not required; do not read by default) |
 | `git` | Git changes | [reference](docs/instructions/git.md) (not required; do not read by default) |
 | `commitizen` | Commitizen defaults | [reference](docs/instructions/commitizen.md) (not required; do not read by default) |
+| `docs-lookup` | Finding the document a prompt refers to | [reference](docs/instructions/docs-lookup.md) (not required; do not read by default) |
