@@ -1,0 +1,14 @@
+# Swift examples and Swift compatibility of core
+
+- **Every iOS example is written in Swift.** New example code is Swift only. The demo (`ChatKit-OC/`) is Swift only and has no Objective-C files; never add one (not even a bridging header). Record remaining work as `TODO` in `docs/swift-guide.md`. Examples import only the library module (`import CYLChatKit`) and follow CYLTabBarController's Swift demos (CocoaPods with `use_frameworks!`, Swift 5).
+- **Fix Objective-C interop problems in core, not in the example.** When Swift example code meets an Objective-C API that imports badly (implicitly unwrapped optionals, `Any` collections, awkward names, prefixed enum cases, untyped string constants), change the core header so it imports cleanly, following the Swift API Design Guidelines:
+  - nullability: `NS_ASSUME_NONNULL_BEGIN`/`END` with explicit `nullable` (block parameters included);
+  - lightweight generics on collections (`NSArray<NSString *> *`, `NSDictionary<NSString *, id> *`);
+  - `NS_ENUM` / `NS_OPTIONS` for enums and `NS_TYPED_ENUM` / `NS_TYPED_EXTENSIBLE_ENUM` for string constants, so cases import without their type prefix (`CYLMessageMediaTypeText` → `.text`);
+  - `NS_DESIGNATED_INITIALIZER`, `NS_SWIFT_NAME` for a better Swift name, `NS_REFINED_FOR_SWIFT` or `NS_SWIFT_UNAVAILABLE` where a Swift-only shape is needed.
+  Do not add Swift wrapper extensions in an example to hide a core API problem.
+- **`cyl_` methods follow CYLTabBarController's Swift rules.** Read its [Swift guide](https://github.com/ChenYilong/CYLTabBarController/blob/master/docs/Swift-Guide.md) (section 15, "Objective-C → Swift name map") and the "Swift-friendly names for underscored protocol methods" rule in its [AGENTS.md](https://github.com/ChenYilong/CYLTabBarController/blob/master/AGENTS.md):
+  - Category methods keep the `cyl_` prefix in Swift; Objective-C prepositions (`With`, `For`, `At`, `Of`) become argument labels (`-cyl_selectTabBarItemWithIdentifier:` → `cyl_selectTabBarItem(withIdentifier:)`). Use `NS_SWIFT_NAME` only when the automatic name is wrong.
+  - Swift method names must not contain underscores, and a Swift class implementing an Objective-C protocol method must use its imported name. So for a `cyl_` **protocol** method that Swift code implements, add a new method with the same name minus the underscore, keeping the `cyl` prefix (`-cyl_fooWithBar:` → `-cylFooWithBar:`), give only the new method an `NS_SWIFT_NAME`, make the old one `@optional`, and have core call the new one when it is implemented, otherwise the old one. Never add `NS_SWIFT_NAME` to an already released method: that changes a released Swift API.
+- Every adapted API gets a row in the Objective-C → Swift name map in `docs/swift-guide.md`, in the same change.
+- CI must build the Swift example and produce its screenshots (see [ci-cd.md](ci-cd.md)).
