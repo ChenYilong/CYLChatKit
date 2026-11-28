@@ -76,8 +76,8 @@ Every rule has a tag. Each tag has a visible heading with its summary; the full 
 
 ## Reply greeting (tag: `reply-greeting`)
 
-- Start every reply with `Hi, <OS>/<folder>:`, then answer. `<OS>` is the session's operating system; `<folder>` is the name of the session's working folder.
-- Example: a macOS session in `/Volumes/obsidian/chenyilong/chenyilong/CYLTabBarController` starts with `Hi, macOS/CYLTabBarController:`.
+- Start every reply with `Hi, <OS>/<project>:`, then answer. `<OS>` is the session's operating system; `<project>` is the folder name of the Git project being worked on (the repository root), not the folder where the agent was launched.
+- Example: an agent launched in a parent folder `workspace/` that then runs `cd workspace/CYLTabBarController` starts with `Hi, macOS/CYLTabBarController:`, not `Hi, macOS/workspace:`.
 - Full rule: at reference of this tag (not required; do not read by default).
 
 ## Tag reference
